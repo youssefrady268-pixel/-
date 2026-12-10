@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مودرن لوكس</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pink: #ed9c9c;
+      --dark: #202020;
+      --cream: #fffaf4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--dark);
+      font-family: "Cairo", sans-serif;
+    }
+
+    header {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1180px;
+      margin: auto;
+      padding: 0 24px;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 800;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand span {
+      color: var(--pink);
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      color: #686868;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: var(--pink);
+    }
+
+    .hero {
+      min-height: 500px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 70px;
+      max-width: 1180px;
+      margin: auto;
+      padding: 30px 24px 70px;
+    }
+
+    .hero h1 {
+      max-width: 500px;
+      margin: 10px 0 20px;
+      font-size: clamp(48px, 7vw, 82px);
+      line-height: 1.15;
+      letter-spacing: -3px;
+    }
+
+    .tag {
+      color: #a64c62;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .hero p {
+      max-width: 470px;
+      color: #777;
+      line-height: 2;
+    }
+
+    .hero-photo {
+      position: relative;
+    }
+
+    .hero-photo::before {
+      content: "";
+      position: absolute;
+      inset: 25px -18px -18px 18px;
+      background: #f2cbc1;
+      border-radius: 220px 220px 30px 30px;
+    }
+
+    .hero-photo img {
+      position: relative;
+      width: 100%;
+      height: 470px;
+      object-fit: cover;
+      border-radius: 220px 220px 30px 30px;
+      display: block;
+    }
+
+    .section {
+      background: white;
+      padding: 65px 24px;
+    }
+
+    .section-inner {
+      max-width: 1180px;
+      margin: auto;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 30px;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-size: 34px;
+    }
+
+    .section-header p {
+      color: #888;
+      margin: 0;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 250px;
+      gap: 16px;
+    }
+
+    .look {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #eee;
+    }
+
+    .look:nth-child(1) {
+      grid-column: span 5;
+      grid-row: span 2;
+    }
+
+    .look:nth-child(2) {
+      grid-column: span 3;
+    }
+
+    .look:nth-child(3) {
+      grid-column: span 4;
+    }
+
+    .look:nth-child(4) {
+      grid-column: span 3;
+    }
+
+    .look:nth-child(5) {
+      grid-column: span 4;
+    }
+
+    .look img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: 0.5s ease;
+    }
+
+    .look:hover img {
+      transform: scale(1.06);
+    }
+
+    .look-title {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 30px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    footer {
+      border-top: 1px solid #eee;
+      max-width: 1180px;
+      margin: auto;
+      padding: 24px;
+      color: #888;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    @media (max-width: 760px) {
+      header {
+        height: 68px;
+      }
+
+      nav a:nth-child(2) {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding-top: 40px;
+      }
+
+      .hero h1 {
+        font-size: 48px;
+      }
+
+      .hero-photo {
+        margin: 0 10px;
+      }
+
+      .hero-photo img {
+        height: 380px;
+      }
+
+      .section-header {
+        align-items: start;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 280px;
+      }
+
+      .look:nth-child(n) {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+
+      .look:first-child {
+        grid-column: span 2;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      nav {
+        gap: 14px;
+      }
+
+      nav a:first-child {
+        display: none;
+      }
+
+      .gallery {
+        grid-auto-rows: 220px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="brand" href="#">مودرن<span>.</span></a>
+
+    <nav>
+      <a href="#home">الرئيسية</a>
+      <a href="#gallery">التنسيقات</a>
+      <a href="#about">الأناقة</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <div class="tag">إلهام لكل يوم</div>
+        <h1>لبسك، حضورك.</h1>
+        <p>
+          اختيارات مريحة وأنيقة للقصّات والألوان والتفاصيل —
+          لأن المود مش مجرد لبس، ده إحساس.
+        </p>
+      </div>
+
+      <div class="hero-photo">
+        <img
+          src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85"
+          alt="إطلالة أزياء"
+        >
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2>اختيارات مميزة</h2>
+          <p>ألوان وقصّات بتعبر عنك</p>
+        </div>
+
+        <div class="gallery">
+          <article class="look">
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85" alt="تنسيق عصري">
+            <div class="look-title">ستايل اليومي</div>
+          </article>
+
+          <article class="look">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85" alt="تنسيق تسوق">
+            <div class="look-title">راحة وأناقة</div>
+          </article>
+
+          <article class="look">
+            <img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=700&q=85" alt="لون مميز">
+            <div class="look-title">جرأة الألوان</div>
+          </article>
+
+          <article class="look">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=700&q=85" alt="إطلالة خريفية">
+            <div class="look-title">بساطة هادية</div>
+          </article>
+
+          <article class="look">
+            <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=85" alt="إطلالة مسائية">
+            <div class="look-title">تفاصيل شيك</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2>ستايلك يبدأ من شخصيتك</h2>
+          <p>صور للإلهام فقط، من غير أي عملية بيع أو شراء</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>مودرن لوكس © 2026</span>
+    <span>أناقة بتفاصيلك</span>
+  </footer>
+</body>
+</html>
